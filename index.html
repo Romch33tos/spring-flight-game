@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Весенний полёт</title>
+  <link rel="stylesheet" href="./src/css/main.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <button id="sound-btn" aria-label="Звук" title="Звук">
+      <svg id="icon-sound-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-sound-off" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <div id="corner-record" class="hidden">🏆 Рекорд: 0</div>
+
+    <div id="hud">
+      <div id="score-display">0</div>
+      <div id="shield-badge" class="hidden">🛡️ Пушистый щит</div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="title-card">
+        <div class="game-title">Весенний полёт</div>
+        <div class="game-subtitle">Живой лес, плавно сменяющий утро на звёздную ночь</div>
+      </div>
+
+      <div class="menu-bottom-panel">
+        <div class="bird-selector" id="bird-selector">
+          <div class="bird-card active" data-bird="titmouse">
+            <div class="bird-dot" style="background: linear-gradient(135deg, #18181b 35%, #facc15 35%);"></div>
+            <div class="bird-name">Синичка</div>
+            <div class="bird-tag">+1 каждые 5 дер.</div>
+          </div>
+          <div class="bird-card" data-bird="sparrow">
+            <div class="bird-dot" style="background: linear-gradient(135deg, #78350f 45%, #e7e5e4 45%);"></div>
+            <div class="bird-name">Воробей</div>
+            <div class="bird-tag">+2 за 3 угощ.</div>
+          </div>
+          <div class="bird-card" data-bird="bullfinch">
+            <div class="bird-dot" style="background: linear-gradient(135deg, #18181b 35%, #ef4444 35%);"></div>
+            <div class="bird-name">Снегирь</div>
+            <div class="bird-tag">🛡️ 1 щит от ветки</div>
+          </div>
+          <div class="bird-card" data-bird="nuthatch">
+            <div class="bird-dot" style="background: linear-gradient(135deg, #475569 45%, #fdba74 45%);"></div>
+            <div class="bird-name">Поползень</div>
+            <div class="bird-tag">🧲 Магнит угощений</div>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn-primary">Играть</button>
+
+        <div class="menu-buttons-row">
+          <button id="open-quests-btn" class="btn-secondary">🎀 Гардероб и цели</button>
+          <button id="open-records-btn" class="btn-secondary">🏆 Рекорды</button>
+          <button id="open-howto-btn" class="btn-secondary">📖 Правила</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quests-screen" class="overlay hidden">
+      <div class="wooden-card">
+        <div class="card-title">🎀 Задания и наряды</div>
+        <div id="quests-list" style="margin-bottom: 14px;"></div>
+        <button id="close-quests-btn" class="btn-primary" style="width: 100%; font-size: 17px; padding: 11px;">Готово</button>
+      </div>
+    </div>
+
+    <div id="records-screen" class="overlay hidden">
+      <div class="wooden-card">
+        <div class="card-title">🏆 Лесные рекорды</div>
+        <div id="records-list" style="margin-bottom: 14px;"></div>
+        <button id="close-records-btn" class="btn-primary" style="width: 100%; font-size: 17px; padding: 11px;">Назад</button>
+      </div>
+    </div>
+
+    <div id="howto-screen" class="overlay hidden">
+      <div class="wooden-card">
+        <div class="card-title">📖 Как играть и награды</div>
+        <div class="info-box">
+          <strong>Управление:</strong> Пробел, Стрелка вверх, клик мышкой или касание экрана — взмах крыльями.
+        </div>
+        <div class="info-box">
+          <strong>Динамика и время суток:</strong> Каждые 10 очков лес плавно набирает темп, а каждые 15 очков время суток перетекает от Утра к Полдню, Закату и Звёздной ночи со светлячками.
+        </div>
+        <div class="info-box">
+          <strong>Как начисляются медали:</strong><br>
+          🥉 <b>Бронза (от 10 очков)</b> — первый уверенный полёт.<br>
+          🥈 <b>Серебро (от 25 очков)</b> — знаток лесных троп.<br>
+          🥇 <b>Золото (от 50 очков)</b> — мастер весеннего неба.<br>
+          💎 <b>Платина (от 80 очков)</b> — легенда заповедного леса!
+        </div>
+        <div class="info-box">
+          <strong>Лесные угощения:</strong>
+          <div class="treats-grid">
+            <div class="treat-pill"><span>🌻 Семечко</span><span class="treat-pts">+2</span></div>
+            <div class="treat-pill"><span>🍒 Рябина</span><span class="treat-pts">+2</span></div>
+            <div class="treat-pill"><span>🌰 Орех</span><span class="treat-pts">+3</span></div>
+            <div class="treat-pill"><span>🌲 Шишка</span><span class="treat-pts">+5</span></div>
+          </div>
+        </div>
+        <button id="close-howto-btn" class="btn-primary" style="width: 100%; font-size: 17px; padding: 11px;">Понятно!</button>
+      </div>
+    </div>
+
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="wooden-card">
+        <div class="card-title">Ой-ой-ой! Приземлились</div>
+        <div class="stats-row">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#7c5832;">НАГРАДА</div>
+            <div id="medal-circle" class="medal-circle medal-none">—</div>
+            <div id="medal-name" style="font-size:12px; font-weight:800;">Нет медали</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px; font-weight:700; color:#7c5832;">СЧЁТ</div>
+            <div id="final-score" class="score-item-val">0</div>
+            <div style="font-size:11px; font-weight:700; color:#7c5832; margin-top:4px;">
+              ЛУЧШИЙ <span id="new-record" class="new-record-badge hidden">НОВЫЙ!</span>
+            </div>
+            <div id="final-best" class="score-item-val">0</div>
+          </div>
+        </div>
+        <div id="medal-next-hint" class="medal-hint">До Бронзовой медали осталось 10 очков!</div>
+        <button id="restart-btn" class="btn-primary" style="width:100%; margin-bottom:8px;">Сыграть снова</button>
+        <button id="to-menu-btn" class="btn-secondary" style="width:100%; background:#7c5832;">В главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
