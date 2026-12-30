@@ -1,0 +1,170 @@
+.wooden-card {
+  background: linear-gradient(180deg, var(--color-wood-light) 0%, var(--color-wood-mid) 100%);
+  border: 4px solid var(--color-wood-dark);
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88vh;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 2px 0 #fff;
+  color: var(--color-wood-text);
+}
+
+.card-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--color-wood-darker);
+  margin-bottom: 12px;
+}
+
+.info-box {
+  background: rgba(124, 88, 50, 0.09);
+  padding: 10px 12px;
+  border-radius: var(--radius-item);
+  border: 1px solid rgba(124, 88, 50, 0.18);
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.treats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.treat-pill {
+  background: #fffdf7;
+  border: 1px solid rgba(124, 88, 50, 0.25);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.treat-pts {
+  background: #fef08a;
+  color: #713f12;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(124, 88, 50, 0.09);
+  padding: 9px 12px;
+  border-radius: var(--radius-item);
+  border: 1px solid rgba(124, 88, 50, 0.18);
+  font-weight: 700;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.acc-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-small);
+  border: none;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.acc-locked {
+  background: #d6cbb5;
+  color: #786b56;
+  cursor: not-allowed;
+}
+
+.acc-equip {
+  background: var(--color-green);
+  color: #fff;
+}
+
+.acc-active {
+  background: var(--color-yellow);
+  color: #422006;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(124, 88, 50, 0.1);
+  border-radius: 15px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.medal-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  margin: 4px auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.medal-none {
+  background: #d6cbb5;
+  color: #8c7d65;
+}
+
+.medal-bronze {
+  background: radial-gradient(circle at 30% 30%, #e6a165, #9c5824);
+  color: #fff3e6;
+}
+
+.medal-silver {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #9aa5b1);
+  color: #334155;
+}
+
+.medal-gold {
+  background: radial-gradient(circle at 30% 30%, #fff08a, #d99b16);
+  color: #5c3a00;
+}
+
+.medal-platinum {
+  background: radial-gradient(circle at 30% 30%, #e0f2fe, #38bdf8, #0284c7);
+  color: #fff;
+}
+
+.medal-hint {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-wood-darker);
+  background: rgba(254, 240, 138, 0.45);
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  border-radius: var(--radius-small);
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.score-item-val {
+  font-size: 26px;
+  font-weight: 900;
+  color: #2d4c1e;
+}
+
+.new-record-badge {
+  background: #e11d48;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
