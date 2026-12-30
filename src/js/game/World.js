@@ -1,6 +1,29 @@
+import { DAY_PHASES } from '../config/dayPhases.js';
+import { mixColor } from '../utils/color.js';
+
 export class World {
   constructor(game) {
     this.game = game;
+  }
+
+  blendDay(idx1, idx2, t) {
+    const p1 = DAY_PHASES[idx1];
+    const p2 = DAY_PHASES[idx2];
+    return {
+      top: mixColor(p1.top, p2.top, t),
+      mid: mixColor(p1.mid, p2.mid, t),
+      bot: mixColor(p1.bot, p2.bot, t),
+      nightAlpha: p1.night + (p2.night - p1.night) * t
+    };
+  }
+
+  getDayBlend() {
+    const cycle = this.game.smoothDayCycle;
+    const idx1 = Math.floor(cycle) % DAY_PHASES.length;
+    const idx2 = (idx1 + 1) % DAY_PHASES.length;
+    const rawT = cycle - Math.floor(cycle);
+    const t = rawT * rawT * (3 - 2 * rawT);
+    return this.blendDay(idx1, idx2, t);
   }
 
   initPollen(width, height, groundHeight) {
