@@ -1,0 +1,25 @@
+:root {
+  --color-bg: #1a2e1a;
+  --color-panel: rgba(34, 58, 34, 0.6);
+  --color-panel-solid: rgba(34, 62, 29, 0.85);
+  --color-panel-hover: rgba(48, 86, 41, 0.95);
+  --color-cream: #fffbe6;
+  --color-cream-soft: #fef3c7;
+  --color-cream-bright: #fffdf5;
+  --color-wood-dark: #7c5832;
+  --color-wood-darker: #693b1a;
+  --color-wood-text: #3d2b18;
+  --color-wood-light: #fbf6e6;
+  --color-wood-mid: #efe3c4;
+  --color-ink: #243b15;
+  --color-accent: #fde047;
+  --color-accent-strong: #f5b82e;
+  --color-green: #65a30d;
+  --color-yellow: #eab308;
+  --color-shadow: rgba(0, 0, 0, 0.35);
+  --radius-pill: 50px;
+  --radius-card: 22px;
+  --radius-panel: 18px;
+  --radius-item: 12px;
+  --radius-small: 10px;
+}
