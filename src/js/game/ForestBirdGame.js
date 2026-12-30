@@ -1,5 +1,4 @@
 import { BIRD_TYPES } from '../config/birds.js';
-import { ACCESSORIES } from '../config/accessories.js';
 import { SoundManager } from '../audio/SoundManager.js';
 import { World } from './World.js';
 import { Renderer } from './Renderer.js';
@@ -217,12 +216,7 @@ export class ForestBirdGame {
   }
 
   getDayBlend() {
-    return this.world.getDayBlend ? this.world.getDayBlend() : this.computeDayBlend();
-  }
-
-  computeDayBlend() {
-    const { DAY_PHASES } = require('../config/dayPhases.js');
-    return null;
+    return this.world.getDayBlend();
   }
 
   spawnTree() {
