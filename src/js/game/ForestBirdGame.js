@@ -60,6 +60,11 @@ export class ForestBirdGame {
     this.butterflies = [];
     this.groundOffset = 0;
     this.spawnTimer = 0;
+
+    this.gameOverUI = null;
+    this.questsUI = null;
+    this.recordsUI = null;
+    this.menuUI = null;
   }
 
   bindEvents() {
@@ -498,45 +503,9 @@ export class ForestBirdGame {
 
   showGameOver() {
     this.state = 'GAMEOVER';
-    document.getElementById('hud').style.display = 'none';
-    document.getElementById('corner-record').classList.add('hidden');
-    document.getElementById('final-score').textContent = this.score;
-    document.getElementById('final-best').textContent = this.stats[this.selectedBirdId] || 0;
-    document.getElementById('new-record').classList.toggle('hidden', !(this.isNewRecord && this.score > 0));
-
-    const mc = document.getElementById('medal-circle');
-    const mn = document.getElementById('medal-name');
-    const hint = document.getElementById('medal-next-hint');
-    mc.className = 'medal-circle';
-
-    if (this.score >= 80) {
-      mc.classList.add('medal-platinum');
-      mc.textContent = '💎';
-      mn.textContent = 'Платина';
-      hint.textContent = 'Высшая награда заповедного леса! Невероятный результат!';
-    } else if (this.score >= 50) {
-      mc.classList.add('medal-gold');
-      mc.textContent = '★';
-      mn.textContent = 'Золото';
-      hint.textContent = `До Платиновой медали (80 очк.) осталось: ${80 - this.score}`;
-    } else if (this.score >= 25) {
-      mc.classList.add('medal-silver');
-      mc.textContent = '✦';
-      mn.textContent = 'Серебро';
-      hint.textContent = `До Золотой медали (50 очк.) осталось: ${50 - this.score}`;
-    } else if (this.score >= 10) {
-      mc.classList.add('medal-bronze');
-      mc.textContent = '●';
-      mn.textContent = 'Бронза';
-      hint.textContent = `До Серебряной медали (25 очк.) осталось: ${25 - this.score}`;
-    } else {
-      mc.classList.add('medal-none');
-      mc.textContent = '—';
-      mn.textContent = 'Нет медали';
-      hint.textContent = `До Бронзовой медали (10 очк.) осталось: ${10 - this.score}`;
+    if (this.gameOverUI) {
+      this.gameOverUI.show();
     }
-
-    document.getElementById('gameover-screen').classList.remove('hidden');
   }
 
   loop(ts) {
