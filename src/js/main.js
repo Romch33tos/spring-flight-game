@@ -13,22 +13,11 @@ window.addEventListener('DOMContentLoaded', () => {
   game.gameOverUI = new GameOverUI(game);
   game.menuUI = new MenuUI(game);
 
-  const originalShowGameOver = game.showGameOver.bind(game);
-  game.showGameOver = function () {
-    this.state = 'GAMEOVER';
-    this.gameOverUI.show();
-  };
-
   game.menuUI.init();
   game.bindEvents();
   game.resize();
   game.initWorld();
   game.resetBirdToMenu();
   game.updateSelectorUI();
-  game.loop(0);
-
-  requestAnimationFrame((t) => {
-    game.lastTime = 0;
-    game.loop(t);
-  });
+  requestAnimationFrame((t) => game.loop(t));
 });
